@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cheque Junior Examiners</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;background:#f5f7fb;color:#172033}
+header{background:linear-gradient(135deg,#123b75,#1769aa);color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:800}.nav button{background:transparent;color:white;border:1px solid #ffffff55;padding:9px 14px;border-radius:8px;margin-left:6px;cursor:pointer}
+.hero{padding:70px 6%;background:white;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}.hero h1{font-size:48px;margin:0 0 15px}.hero p{font-size:18px;color:#5d6678;line-height:1.6}
+.btn{border:0;background:#1769aa;color:white;padding:13px 20px;border-radius:9px;font-weight:700;cursor:pointer}.btn.secondary{background:#eaf2fb;color:#1769aa}
+.card{background:white;border-radius:16px;padding:25px;box-shadow:0 8px 30px #1b315010}.mock{background:#f0f6ff;border-radius:18px;padding:25px}.stat{display:flex;justify-content:space-between;padding:14px;background:white;border-radius:10px;margin:10px 0}
+section{padding:45px 6%}.section-title{text-align:center;margin-bottom:30px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.feature h3{margin-bottom:8px}.feature p{color:#687286;line-height:1.5}
+#app{display:none;min-height:80vh;padding:35px 6%}.panel{max-width:1050px;margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}.selectgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.grade{padding:22px;border:2px solid #e4eaf2;border-radius:13px;background:white;cursor:pointer;text-align:center;font-weight:800}.grade:hover{border-color:#1769aa}.exambox{display:none}.q{background:white;padding:22px;border-radius:14px;margin:15px 0}.option{display:block;padding:10px;margin:8px 0;background:#f7f9fc;border-radius:8px}.option input{margin-right:8px}.written{width:100%;min-height:110px;border:1px solid #d9e0ea;border-radius:9px;padding:12px}.timer{font-weight:800;color:#c53030;background:#fff1f1;padding:10px 14px;border-radius:8px}
+footer{text-align:center;padding:30px;background:#10233f;color:#ccd6e6}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.hero h1{font-size:36px}.grid,.selectgrid{grid-template-columns:1fr}.nav{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">📘 Cheque Junior Examiners</div>
+  <div class="nav"><button onclick="showHome()">Home</button><button onclick="startPortal()">Student Portal</button></div>
+</header>
+
+<main id="home">
+<section class="hero">
+<div>
+<h1>Online Examinations Made Simple.</h1>
+<p>Cheque Junior Examiners provides a modern examination platform for learners in Grade 4–9, with multiple-choice and written-answer assessments.</p>
+<button class="btn" onclick="startPortal()">Enter Student Portal</button>
+<button class="btn secondary" onclick="alert('Teacher/Admin dashboard can be connected to a database in the next stage.')">Teacher / Admin</button>
+</div>
+<div class="mock">
+<div class="stat"><span>Grades</span><strong>4 – 9</strong></div>
+<div class="stat"><span>Question types</span><strong>MCQ + Written</strong></div>
+<div class="stat"><span>Results</span><strong>Automatic MCQ marking</strong></div>
+<div class="stat"><span>Access</span><strong>Mobile Friendly</strong></div>
+</div>
+</section>
+<section>
+<div class="section-title"><h2>Platform Features</h2><p>Everything learners and teachers need for digital assessments.</p></div>
+<div class="grid">
+<div class="card feature"><h3>📝 Online Exams</h3><p>Deliver timed examinations with MCQ and written-answer questions.</p></div>
+<div class="card feature"><h3>⏱️ Exam Timer</h3><p>Keep learners aware of the remaining examination time.</p></div>
+<div class="card feature"><h3>📊 Results</h3><p>Automatically mark objective questions and prepare results for review.</p></div>
+</div>
+</section>
+</main>
+
+<div id="app">
+<div class="panel">
+<div class="topbar"><div><h2>Student Portal</h2><p>Select your grade to continue.</p></div><span class="timer" id="timer">30:00</span></div>
+<div id="grades" class="selectgrid">
+<div class="grade" onclick="openExam(4)">Grade 4</div><div class="grade" onclick="openExam(5)">Grade 5</div>
+<div class="grade" onclick="openExam(6)">Grade 6</div><div class="grade" onclick="openExam(7)">Grade 7</div>
+<div class="grade" onclick="openExam(8)">Grade 8</div><div class="grade" onclick="openExam(9)">Grade 9</div>
+</div>
+<div id="exambox" class="exambox">
+<div class="card"><h2 id="examtitle">Grade 4 Mathematics Assessment</h2><p>Answer all questions. MCQs are marked automatically. Written answers are submitted for teacher marking.</p></div>
+<div class="q"><strong>1. What is 12 × 5?</strong><label class="option"><input type="radio" name="q1">50</label><label class="option"><input type="radio" name="q1">60</label><label class="option"><input type="radio" name="q1">70</label><label class="option"><input type="radio" name="q1">80</label></div>
+<div class="q"><strong>2. Which number is a prime number?</strong><label class="option"><input type="radio" name="q2">21</label><label class="option"><input type="radio" name="q2">29</label><label class="option"><input type="radio" name="q2">35</label><label class="option"><input type="radio" name="q2">39</label></div>
+<div class="q"><strong>3. Written answer: Explain how you would solve 48 ÷ 6.</strong><textarea class="written" placeholder="Type your answer here..."></textarea></div>
+<button class="btn" onclick="submitExam()">Submit Examination</button>
+<button class="btn secondary" onclick="backGrades()">Back</button>
+</div>
+</div>
+</div>
+<footer>© 2026 Cheque Junior Examiners · Grades 4–9</footer>
+<script>
+let seconds=1800, interval;
+function startPortal(){document.getElementById('home').style.display='none';document.getElementById('app').style.display='block';window.scrollTo(0,0)}
+function showHome(){document.getElementById('app').style.display='none';document.getElementById('home').style.display='block'}
+function openExam(g){document.getElementById('grades').style.display='none';document.getElementById('exambox').style.display='block';document.getElementById('examtitle').textContent='Grade '+g+' Mathematics Assessment';seconds=1800;clearInterval(interval);interval=setInterval(()=>{seconds--;let m=Math.floor(seconds/60),s=seconds%60;document.getElementById('timer').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;if(seconds<=0){clearInterval(interval);submitExam()}},1000)}
+function backGrades(){document.getElementById('exambox').style.display='none';document.getElementById('grades').style.display='grid';clearInterval(interval)}
+function submitExam(){clearInterval(interval);alert('Examination submitted. In the full version, MCQs will be marked automatically and written answers will be sent to the teacher for marking.');backGrades()}
+</script>
+</body>
+</html>
